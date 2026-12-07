@@ -131,7 +131,7 @@
   <text class="lbl" x="1000" y="177.7" text-anchor="end">閾値</text>
   <text class="lbl lbl-hot" x="691.6" y="155.0" text-anchor="middle">異常</text>
 </svg>
-      <figcaption>数秒ずつ録音した音（クリップ）ごとに、正常な音からのずれを点数にし、閾値を超えたものを異常と判定します。異常な音でも波形の見た目はほとんど変わらないことがあり、その小さな違いを見分けるのがこの研究の難しいところです。</figcaption>
+      <figcaption>数秒ずつ録音した音（クリップ）ごとに、学習した正常な音からどれだけ離れているかを点数にし、閾値を超えたものを異常と判定します。異常な音でも波形の見た目はほとんど変わらないことがあり、その小さな違いを見分けるのがこの研究の難しいところです。</figcaption>
     </figure>
     <p class="about">島根大学大学院 自然科学研究科 理工学専攻 知能情報デザイン学コースで、異常音検知を研究しています（2027年3月修了見込み）。2025年3月から2026年11月までFREEDOM株式会社で、生成AIを使った住宅営業向けサービスの開発にアルバイトとして携わりました。個人ではiPhoneアプリを2つ作り、App Storeで公開しています。</p>
   </section>
@@ -141,8 +141,8 @@
     <h3>事前学習モデルを用いた異常音検知</h3>
     <p>現在、私は異常音検知について研究しています。これは機械の動作音から故障や不具合の兆しを自動で見つける技術です。異常な音はめったに起きないので、学習データとして集めるのは難しいです。そこで、正常な音だけでAIを学習させ、正常とのずれから異常を見つけるようにします。また、実際の現場では機械の動かし方や周りの雑音によって音の環境が変わるため、学習時と環境が変わっても正しく見分けられることが課題になっています。</p>
     <ol class="steps" aria-label="異常音検知の流れ">
-      <li>正常な音だけでAIを学習させる</li>
-      <li>新しい音が、正常からどれくらいずれているかを点数にする</li>
+      <li>正常な音だけを使い、どの機種の・どんな運転条件の音かを当てる学習をして、音の特徴をつかませる</li>
+      <li>新しい音の特徴が、学習した正常な音のうち一番近いものからどれだけ離れているかを点数にする</li>
       <li>点数が閾値を超えたら、異常と判定する</li>
     </ol>
     <p>私はまず、この分野の有力な先行研究の手法をいくつか自分で再現し、どんな音で間違えているかを分析しました。その結果と、他の分野の似た課題で使われている工夫をもとに改良案を考え、実験で一つずつ確かめました。現在は、自分の提案する手法で先行研究を上回る精度を達成しています。</p>
@@ -169,7 +169,7 @@
       <p>自分でアプリを作ってみたいと思い、最初の一歩として作りました。リアルタイムの為替レート、暗号資産・貴金属への対応、カメラで値札を読み取る機能、ウィジェット、数式入力などを入れています。</p>
       <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>WidgetKit</li><li>Vision</li></ul>
       <p class="links"><a href="https://apps.apple.com/jp/app/kanverta/id6760293947">App Storeで見る</a><a href="https://github.com/suraimukun777/kanverta">コード（GitHub）</a></p>
-      <div class="shots"><img src="images/kanverta-convert.jpg" alt="Kanvertaの換算画面" width="508" height="1100" loading="lazy"><img src="images/kanverta-travel.jpg" alt="Kanvertaの旅行ツール画面" width="508" height="1100" loading="lazy"><img src="images/kanverta-track.jpg" alt="Kanvertaのレートの推移画面" width="508" height="1100" loading="lazy"></div>
+      <div class="shots"><img src="images/kanverta-scan.jpg" alt="Kanvertaでカメラを値札に向けて換算する画面" width="508" height="1100" loading="lazy"><img src="images/kanverta-formula.jpg" alt="Kanvertaで数式を入力してから換算する画面" width="508" height="1100" loading="lazy"><img src="images/kanverta-chart.jpg" alt="Kanvertaのレートの推移のチャート画面" width="508" height="1100" loading="lazy"></div>
     </article>
   </section>
 
