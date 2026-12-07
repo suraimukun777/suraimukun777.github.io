@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>山元 廉太郎 | ポートフォリオ</title>
-<meta name="description" content="島根大学大学院で異常音検知を研究している山元廉太郎のポートフォリオ。研究、個人開発のiPhoneアプリ、アルバイトでの開発経験をまとめています。">
+<meta name="description" content="山元 廉太郎のポートフォリオ。個人で開発してApp Storeで公開しているiPhoneアプリ（RemoDeck、Kanverta）をまとめています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="山元 廉太郎 | ポートフォリオ">
+<meta property="og:description" content="山元 廉太郎のポートフォリオ。個人で開発してApp Storeで公開しているiPhoneアプリ（RemoDeck、Kanverta）をまとめています。">
+<meta property="og:url" content="https://suraimukun777.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317212B'/%3E%3Cpath d='M8 21h3V13H8zm6.5 0h3V8h-3zM21 21h3v-6h-3z' fill='%23F4F6F8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -30,7 +35,7 @@
   }
   a { color: var(--signal); text-underline-offset: 0.2em; }
   a:hover { color: var(--ink); }
-  a:focus-visible { outline: 2px solid var(--anomaly); outline-offset: 3px; border-radius: 2px; }
+  a:focus-visible, .shots:focus-visible { outline: 2px solid var(--anomaly); outline-offset: 3px; border-radius: 2px; }
 
   .bar { border-bottom: 1px solid var(--rule); background: var(--paper); }
   .bar-inner { max-width: 62rem; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; align-items: baseline; justify-content: space-between; }
@@ -43,36 +48,12 @@
 
   .hero { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--rule); }
   .hero h1 { font-size: clamp(2.2rem, 5vw, 3.3rem); line-height: 1.25; margin: 0 0 1.6rem; font-weight: 700; letter-spacing: 0.06em; }
-  .hero .lead { font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.7; margin: 0 0 2.4rem; max-width: var(--measure); font-weight: 500; }
   .hero .about { max-width: var(--measure); margin: 0; color: var(--ink); }
-
-  .signal { margin: 2rem 0 2.2rem; }
-  .signal-svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .signal figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.6rem; max-width: var(--measure); }
-  .tile { fill: var(--surface); stroke: var(--rule); stroke-width: 1; }
-  .tile.tgt { fill: #E2EBF3; }
-  .tile.hot { stroke: var(--anomaly); stroke-width: 1.6; }
-  .twave { fill: none; stroke: var(--signal); stroke-width: 1.2; opacity: 0.8; }
-  .bar { fill: var(--signal); opacity: 0.85; transform-box: fill-box; transform-origin: 50% 100%; animation: grow 0.9s cubic-bezier(.2,.7,.2,1) both; }
-  .bar.hot { fill: var(--anomaly); opacity: 1; }
-  .thr { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 6 6; }
-  .axis { stroke: var(--rule); stroke-width: 1; }
-  .lbl { font: 500 13px "IBM Plex Sans JP", sans-serif; fill: var(--muted); }
-  .lbl-hot { fill: var(--anomaly); font-weight: 700; }
-  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  @media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
 
   section { padding: 3.5rem 0 0.5rem; }
   h2 { font-size: 1.55rem; line-height: 1.4; margin: 0 0 1.6rem; font-weight: 700; letter-spacing: 0.04em; }
   h3 { font-size: 1.2rem; line-height: 1.5; margin: 0 0 0.8rem; font-weight: 700; }
   p { margin: 0 0 1.1rem; max-width: var(--measure); }
-  .sub { color: var(--muted); font-size: 0.95rem; }
-
-  .steps { list-style: none; margin: 1.6rem 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; max-width: 52rem; border-top: 2px solid var(--ink); }
-  .steps li { padding: 0.9rem 1.1rem 0.9rem 0; counter-increment: step; }
-  .steps li + li { padding-left: 1.1rem; border-left: 1px solid var(--rule); }
-  .steps li::before { content: counter(step); display: block; font-weight: 700; font-size: 1.4rem; line-height: 1.3; color: var(--signal); margin-bottom: 0.3rem; }
-  .steps li:last-child::before { color: var(--anomaly); }
 
   .tags { list-style: none; padding: 0; margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; color: var(--muted); }
 
@@ -83,22 +64,12 @@
   .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 13rem)); gap: 1.2rem; }
   .shots img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--rule); background: var(--surface); }
 
-  .when { font-weight: 500; margin-bottom: 0.6rem; }
-  .skills { display: grid; grid-template-columns: 8rem 1fr; gap: 0.5rem 1.4rem; margin: 0; max-width: var(--measure); }
-  .skills dt { color: var(--muted); }
-  .skills dd { margin: 0; }
-
   footer { max-width: 62rem; margin: 0 auto; padding: 1.6rem 1.5rem 3rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--rule); }
 
   @media (max-width: 640px) {
     .hero { padding-top: 3rem; }
-    .steps { grid-template-columns: 1fr; }
-    .steps li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
     .shots { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.6rem; }
     .shots img { scroll-snap-align: start; }
-    .skills { grid-template-columns: 1fr; gap: 0.1rem; }
-    .skills dd { margin-bottom: 0.7rem; }
-    .lbl { font-size: 30px; }
   }
 </style>
 </head>
@@ -126,9 +97,9 @@
       <h3 id="h-remodeck">RemoDeck</h3>
       <p class="what">iPhoneをMacのトラックパッドやキーボードにするアプリです。</p>
       <p>寝ながらパソコンを操作したいという思いから作りました。iPhoneで操作した内容をMacで受け取り、マウスやキーボードの入力に変えるためにMac用のアプリ（メニューバーに常駐）も作りました。2つのアプリは同じWi-Fiの中で自動でつながり、通信はすべて暗号化しています。カーソル移動やスクロール、文字入力、ショートカットキー、メディア操作、クリップボードの送信などに対応しています。</p>
-      <ul class="tags"><li>Flutter</li><li>Dart</li><li>Swift・SwiftUI（Mac版）</li><li>WebSocket</li></ul>
+      <ul class="tags"><li>Flutter</li><li>Dart</li><li>Swift（Mac版）</li><li>SwiftUI（Mac版）</li><li>WebSocket</li></ul>
       <p class="links"><a href="https://apps.apple.com/jp/app/remodeck/id6761890907">App Storeで見る</a><a href="https://remodeck.vercel.app/">Mac版のページ</a><a href="https://github.com/suraimukun777/RemoDeck">コード（GitHub）</a></p>
-      <div class="shots"><img src="images/remodeck-trackpad.jpg" alt="RemoDeckのトラックパッド画面" width="508" height="1100" loading="lazy"><img src="images/remodeck-shortcuts.jpg" alt="RemoDeckのショートカット画面" width="508" height="1100" loading="lazy"><img src="images/remodeck-media.jpg" alt="RemoDeckのメディア操作画面" width="508" height="1100" loading="lazy"></div>
+      <div class="shots" role="region" tabindex="0" aria-label="RemoDeckの画面"><img src="images/remodeck-trackpad.jpg" alt="RemoDeckのトラックパッド画面" width="506" height="1100" loading="lazy"><img src="images/remodeck-shortcuts.jpg" alt="RemoDeckのショートカット画面" width="506" height="1100" loading="lazy"><img src="images/remodeck-media.jpg" alt="RemoDeckのメディア操作画面" width="506" height="1100" loading="lazy"></div>
     </article>
 
     <article class="app" aria-labelledby="h-kanverta">
@@ -137,7 +108,7 @@
       <p>自分でアプリを作ってみたいと思い、最初の一歩として作りました。旅行先で見た値段が自分の国の通貨でいくらになるかをすぐ確かめられるように、値札にカメラを向けるだけで金額を読み取って換算したり、「1200 × 3 + 500」のような計算をそのまま入力して換算したりできます。通信できないときも最後に取得したレートで換算を続けられます。</p>
       <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>WidgetKit</li><li>Vision（文字認識）</li></ul>
       <p class="links"><a href="https://apps.apple.com/jp/app/kanverta/id6760293947">App Storeで見る</a><a href="https://github.com/suraimukun777/kanverta">コード（GitHub）</a></p>
-      <div class="shots"><img src="images/kanverta-scan.jpg" alt="Kanvertaでカメラを値札に向けて換算する画面" width="508" height="1100" loading="lazy"><img src="images/kanverta-formula.jpg" alt="Kanvertaで数式を入力してから換算する画面" width="508" height="1100" loading="lazy"><img src="images/kanverta-chart.jpg" alt="Kanvertaのレートの推移のチャート画面" width="508" height="1100" loading="lazy"></div>
+      <div class="shots" role="region" tabindex="0" aria-label="Kanvertaの画面"><img src="images/kanverta-scan.jpg" alt="Kanvertaでカメラを値札に向けて換算する画面" width="506" height="1100" loading="lazy"><img src="images/kanverta-formula.jpg" alt="Kanvertaで数式を入力してから換算する画面" width="506" height="1100" loading="lazy"><img src="images/kanverta-chart.jpg" alt="Kanvertaの為替レート推移チャート画面" width="506" height="1100" loading="lazy"></div>
     </article>
   </section>
 
