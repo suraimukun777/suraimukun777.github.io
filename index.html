@@ -44,9 +44,9 @@
   .hero { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--rule); }
   .hero h1 { font-size: clamp(2.2rem, 5vw, 3.3rem); line-height: 1.25; margin: 0 0 0.8rem; font-weight: 700; letter-spacing: 0.06em; }
   .hero .lead { font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.7; margin: 0 0 2.4rem; max-width: var(--measure); font-weight: 500; }
-  .hero .about { max-width: var(--measure); margin: 2.2rem 0 0; color: var(--ink); }
+  .hero .about { max-width: var(--measure); margin: 0; color: var(--ink); }
 
-  .signal { margin: 0; }
+  .signal { margin: 2rem 0 2.2rem; }
   .signal-svg { width: 100%; height: auto; display: block; overflow: visible; }
   .signal figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.6rem; max-width: var(--measure); }
   .tile { fill: var(--surface); stroke: var(--rule); stroke-width: 1; }
@@ -118,6 +118,13 @@
   <section class="hero" aria-labelledby="name">
     <h1 id="name">山元 廉太郎</h1>
     <p class="lead">機械の動作音から、故障の兆しを見つける研究をしています。</p>
+    <p class="about">島根大学大学院 自然科学研究科 理工学専攻 知能情報デザイン学コースで異常音検知を研究しています。2025年3月から2026年11月までFREEDOM株式会社で生成AIを使った住宅営業向けサービスの開発にアルバイトとして携わりました。個人ではiPhoneアプリを2つ作り、App Storeで公開しています。</p>
+  </section>
+
+  <section id="research" aria-labelledby="h-research">
+    <h2 id="h-research">研究</h2>
+    <h3>事前学習モデルを用いた異常音検知</h3>
+    <p>現在、私は異常音検知について研究しています。これは機械の動作音から故障や不具合の兆しを自動で見つける技術です。異常な音はめったに起きないので、学習データとして集めるのは難しいです。そこで、正常な音だけでAIを学習させ、正常とのずれから異常を見つけるようにします。また、実際の現場では機械の動かし方や周りの雑音によって音の環境が変わるため、学習時と環境が変わっても正しく見分けられることが課題になっています。</p>
     <figure class="signal">
       <svg class="signal-svg" viewBox="0 0 1000 284" role="img" aria-labelledby="sig-title sig-desc">
   <title id="sig-title">異常音検知のイメージ</title>
@@ -133,13 +140,6 @@
 </svg>
       <figcaption>数秒〜十数秒の録音1本ごとに、正常な音からのずれを点数にします。学習時と環境が変わった正常な音は点数が高くなりやすいので、それも含めて、1つの閾値で正常と異常を分けられるようにすることがこの研究の課題です。</figcaption>
     </figure>
-    <p class="about">島根大学大学院 自然科学研究科 理工学専攻 知能情報デザイン学コースで、異常音検知を研究しています（2027年3月修了見込み）。2025年3月から2026年11月までFREEDOM株式会社で、生成AIを使った住宅営業向けサービスの開発にアルバイトとして携わりました。個人ではiPhoneアプリを2つ作り、App Storeで公開しています。</p>
-  </section>
-
-  <section id="research" aria-labelledby="h-research">
-    <h2 id="h-research">研究</h2>
-    <h3>事前学習モデルを用いた異常音検知</h3>
-    <p>現在、私は異常音検知について研究しています。これは機械の動作音から故障や不具合の兆しを自動で見つける技術です。異常な音はめったに起きないので、学習データとして集めるのは難しいです。そこで、正常な音だけでAIを学習させ、正常とのずれから異常を見つけるようにします。また、実際の現場では機械の動かし方や周りの雑音によって音の環境が変わるため、学習時と環境が変わっても正しく見分けられることが課題になっています。</p>
     <ol class="steps" aria-label="異常音検知の流れ">
       <li>正常な音だけでAIを学習させる</li>
       <li>新しい音が、正常からどれくらいずれているかを点数にする</li>
